@@ -1,0 +1,16 @@
+{
+  "name": "ah-commercial-performance-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AH Hospitality Advisors — commercial performance hub mockup (standalone, not Dealality)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

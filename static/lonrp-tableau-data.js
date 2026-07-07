@@ -5,9 +5,9 @@
   var EXECUTIVE_YTD = {
     financeAsOf: '202505',
     finance: {
-      occ: { value: '80%', vsBud: { t: '3%pt vs. Budget', dir: 'down' }, vsLy: { t: '3%pt vs. LY', dir: 'down' }, vsLyMi: { t: '0%pt vs. LY MI', dir: 'flat' } },
-      adr: { value: '175', vsBud: { t: '7.8% vs. Budget', dir: 'down' }, vsLy: { t: '6% vs. LY', dir: 'down' }, vsLyMi: { t: '4% vs. LY MI', dir: 'down' } },
-      revpar: { value: '140', vsBud: { t: '11.2% vs. Budget', dir: 'down' }, vsLy: { t: '9% vs. LY', dir: 'down' }, vsLyMi: { t: '4% vs. LY MI', dir: 'down' } }
+      occ: { value: '80%', vsBud: { t: '3%pt vs. Budget', dir: 'down' }, vsLy: { t: '3%pt vs. LY', dir: 'down' }, vsLyMi: { t: '0%pt vs. LY market', dir: 'flat' } },
+      adr: { value: '175', vsBud: { t: '7.8% vs. Budget', dir: 'down' }, vsLy: { t: '6% vs. LY', dir: 'down' }, vsLyMi: { t: '4% vs. LY market', dir: 'down' } },
+      revpar: { value: '140', vsBud: { t: '11.2% vs. Budget', dir: 'down' }, vsLy: { t: '9% vs. LY', dir: 'down' }, vsLyMi: { t: '4% vs. LY market', dir: 'down' } }
     },
     marketShare: {
       asOf: '30 April 2025',
@@ -20,9 +20,9 @@
     loyalty: {
       asOf: '31 May 2025',
       items: [
-        { label: 'Bonvoy Occupancy Paid', value: '69%', sub: '+5% vs. LY', dir: 'up' },
-        { label: 'Bonvoy Occupancy Redeemed', value: '5%', sub: '0% vs. LY', dir: 'flat' },
-        { label: 'Bonvoy Occupancy', value: '74%', sub: '+5% vs. LY', dir: 'up' }
+        { label: 'Loyalty occupancy paid', value: '69%', sub: '+5% vs. LY', dir: 'up' },
+        { label: 'Loyalty occupancy redeemed', value: '5%', sub: '0% vs. LY', dir: 'flat' },
+        { label: 'Loyalty occupancy', value: '74%', sub: '+5% vs. LY', dir: 'up' }
       ]
     },
     distribution: {

@@ -9,7 +9,7 @@
   }
 
   var PROPS = [
-    { id: 'lonrp', name: 'LONRP - London Marriott Hotel Regents Park', short: 'LONRP', keys: 420 },
+    { id: 'lonrp', name: 'Northgate Riverside', short: 'Northgate', keys: 420 },
     { id: 'madrid', name: 'Madrid Aeropuerto Select', short: 'Madrid Aeropuerto', keys: 198 },
     { id: 'barcelona', name: 'Barcelona CBD Lifestyle', short: 'Barcelona CBD', keys: 186 },
     { id: 'lisbon', name: 'Lisbon Riverside', short: 'Lisbon Riverside', keys: 164 },
@@ -525,10 +525,10 @@
     var p = PROPS.find(function (x) { return x.id === state.scope; });
     var view = Object.assign({ id: p.id, name: p.name, short: p.short, keys: p.keys }, base);
     if (state.scope === 'lonrp') {
-      view.name = 'LONRP - London Marriott Hotel Regents Park';
-      view.short = 'LONRP';
+      view.name = 'Northgate Riverside';
+      view.short = 'Northgate';
       view.keys = 420;
-      view.market = '<p><strong>London Centre MI market:</strong> RevPAR +3.2% STLY · Property tracking in line with comp set.</p>';
+      view.market = '<p><strong>Metro centre submarket:</strong> RevPAR +3.2% STLY · Property tracking in line with comp set.</p>';
     }
     return view;
   }
@@ -991,7 +991,7 @@
       actions.push('<strong>Close the budget gap</strong> (' + fmtPct(v.vsBudPct, true) + ' RevPAR vs budget) by prioritizing high-RevPAR segments on need dates rather than pure occupancy buys.');
     }
     if (v.direct < 42) {
-      actions.push('<strong>Shift share to direct</strong> (currently ' + v.direct.toFixed(0) + '%) — parity review and member/Bonvoy offers on periods where pace is behind.');
+      actions.push('<strong>Shift share to direct</strong> (currently ' + v.direct.toFixed(0) + '%) — parity review and loyalty offers on periods where pace is behind.');
     }
     if (v.rgi < 100) {
       actions.push('<strong>Regain comp-set share</strong> (RGI ' + v.rgi + ') — align BAR with market index on compression nights identified in the heatmap.');
@@ -1358,7 +1358,7 @@
       return;
     }
     if (state.dashboard === 'info' || state.dashboard === 'intro' || state.dashboard === 'executive') {
-      if (titleEl) titleEl.textContent = 'LONRP — London Marriott Hotel Regents Park';
+      if (titleEl) titleEl.textContent = 'Northgate Riverside — Commercial performance';
       if (ctxEl) {
         if (state.dashboard === 'info') {
           ctxEl.textContent = 'INFO PAGE · Version 1.8, Report Guideline and Useful Information';

@@ -12,7 +12,7 @@
     { id: 'premium', label: 'Premium Room', color: '#a65200' },
     { id: 'amped', label: 'System Adoption', color: '#6e597f' },
     { id: 'distribution', label: 'Distribution', color: '#a65200' },
-    { id: 'bonvoy', label: 'Bonvoy Occupancy', color: '#6e597f' },
+    { id: 'bonvoy', label: 'Loyalty Occupancy', color: '#6e597f' },
     { id: 'pace', label: 'Booking Pace', color: '#17927d' },
     { id: 'src', label: 'Source Country', color: '#72bcbb' },
     { id: 'gross', label: 'Gross Booking', color: '#4f779a' },
@@ -26,17 +26,17 @@
   ];
 
   var LONRP_HOTEL = {
-    code: 'LONRP',
-    name: 'LONRP - London Marriott Hotel Regents Park',
-    owner: 'KKR',
-    area: 'UKI + Nordics PS',
+    code: 'NG01',
+    name: 'Northgate Riverside — pilot property',
+    owner: 'Private ownership (illustrative)',
+    area: 'UK & Ireland',
     country: 'United Kingdom',
-    miMarket: 'London Centre',
-    strMarket: 'London',
+    miMarket: 'Metro centre',
+    strMarket: 'Primary market',
     status: 'Open',
     accountingComp: 'Y',
     marketShareComp: 'Y',
-    management: 'M',
+    management: 'Owner-operated',
     runAsof: '10 June 2025',
     miCompCount: 7,
     strCompset: 'Primary comp set · 6 hotels (illustrative)',
@@ -44,7 +44,7 @@
   };
 
   var DASH_META = {
-    intro: { title: 'INTRO', subtitle: 'London Marriott Hotel Regents Park · Property dashboard' },
+    intro: { title: 'INTRO', subtitle: 'Northgate Riverside · Property dashboard' },
     info: { title: 'INFO', subtitle: 'Version 1.8 , Report Guideline and Useful Information' },
     executive: { title: 'EXECUTIVE', subtitle: 'YTD High Level Summary of your business' },
     finance: { title: 'FINANCE', subtitle: 'ADR · Occupancy · RevPAR · quarterly P&L' },
@@ -53,17 +53,17 @@
     premium: { title: 'PREMIUM', subtitle: 'Premium room pool · member level' },
     amped: { title: 'AMPED', subtitle: 'System adoption · GPO · RPO · FCST' },
     distribution: { title: 'DISTRIBUTION', subtitle: 'Channel mix · digital share · OTA vs LY' },
-    bonvoy: { title: 'BONVOY OCCUPANCY', subtitle: 'Bonvoy paid occupancy penetration' },
+    bonvoy: { title: 'LOYALTY OCCUPANCY', subtitle: 'Loyalty program paid occupancy penetration' },
     pace: { title: 'PACE', subtitle: 'Group & transient booking pace' },
     src: { title: 'SOURCE COUNTRY', subtitle: 'Geographic source mix' },
-    gross: { title: 'GROSS BOOKING', subtitle: 'Gross bookings trend vs MI' },
+    gross: { title: 'GROSS BOOKING', subtitle: 'Gross bookings trend vs market' },
     scorecard: { title: 'SCORECARD', subtitle: 'Revenue scorecard vs budget & target' },
     losbw: { title: 'LOS-BOOKING WINDOW', subtitle: 'Length of stay · lead time' },
     spe: { title: 'SPE', subtitle: 'Special corporate programs' },
     promos: { title: 'PROMOS', subtitle: 'Promotion summary by channel' },
     accuracy: { title: 'ACCURACY', subtitle: 'Forecast accuracy · MAPE · bias' },
     accounts: { title: 'ACCOUNT INSIGHTS', subtitle: 'Displacement · scenarios · attribution' },
-    enrolments: { title: 'ENROLMENTS', subtitle: 'Bonvoy enrolment vs goal' }
+    enrolments: { title: 'ENROLMENTS', subtitle: 'Loyalty enrolment vs goal' }
   };
 
   function esc(s) {
@@ -128,10 +128,10 @@
   function renderIntro(mount) {
     mount.innerHTML =
       '<div class="lonrp-intro-hero">' +
-      '<h1>London Riverside Property</h1>' +
-      '<p class="lead">Commercial performance dashboard · recreated from LONRP_property_dashboard (Tableau)</p>' +
+      '<h1>Northgate Riverside</h1>' +
+      '<p class="lead">Commercial performance dashboard · AH Hospitality Advisors concept layout</p>' +
       '<ul><li>22 dashboard tabs · navigation pane on the left</li>' +
-      '<li>Illustrative Hyper-style metrics — not live Marriott data</li>' +
+      '<li>Illustrative metrics — not live client data</li>' +
       '<li>Executive Overview is the default landing tab</li></ul>' +
       '<button type="button" class="btn btn-primary" data-goto-dashboard="executive">Open Executive Overview →</button></div>';
   }
@@ -172,8 +172,8 @@
       '<p class="lonrp-info-version">Version 1.8, Report Guideline and Useful Information</p>' +
       '</div>' +
       '<div class="lonrp-info-logos" aria-hidden="true">' +
-      '<span class="lonrp-logo-mi">Marriott</span>' +
-      '<span class="lonrp-logo-prop">Property dashboard</span>' +
+      '<span class="lonrp-logo-mi">A&amp;H Hospitality</span>' +
+      '<span class="lonrp-logo-prop">Commercial performance hub</span>' +
       '</div></div>' +
       '<div class="lonrp-info-columns">' +
       '<div class="lonrp-info-col">' +
@@ -183,7 +183,7 @@
       '<p><strong>Owner:</strong> ' + esc(h.owner) + '</p>' +
       '<p><strong>Area:</strong> ' + esc(h.area) + '</p>' +
       '<p><strong>Country:</strong> ' + esc(h.country) + '</p>' +
-      '<p><strong>MI Market:</strong> ' + esc(h.miMarket) + '</p>' +
+      '<p><strong>Commercial submarket:</strong> ' + esc(h.miMarket) + '</p>' +
       '<p><strong>STR Market:</strong> ' + esc(h.strMarket) + '</p>' +
       '<p><strong>Status:</strong> ' + esc(h.status) + '</p>' +
       '<p><strong>Accounting Comp:</strong> ' + esc(h.accountingComp) + '</p>' +
@@ -194,7 +194,7 @@
       '<h3 class="lonrp-info-section-title">Icons explained</h3>' +
       '<div class="lonrp-icon-stack">' +
       iconRow('email', '✉',
-        'Click on the icon to request support <a class="lonrp-support-link" href="mailto:emea.analytics@marriott.com?subject=Support%3AProperty%20Dashboard&amp;body=Please%20state%20the%20issue%20and%20marsha%20code%20here.">emea.analytics@marriott.com</a>') +
+        'Click on the icon to request support <a class="lonrp-support-link" href="mailto:info@ahhospitalityadvisors.com?subject=Support%3ACommercial%20Performance%20Hub">info@ahhospitalityadvisors.com</a>') +
       iconRow('filter', '▾',
         'Icon means the chart or table can be used as filter, click on the dimension or value to filter the entire dashboard. Hold Ctrl key to add to the selections.') +
       iconRow('touch', '☝',
@@ -208,16 +208,16 @@
       featureRow('nav', '<strong>Navigation Pane:</strong> Use the pane on left hand side to visit the required dashboard, the current selected dashboard shows in <strong class="lonrp-red">red</strong>.') +
       featureRow('param', '<strong>Parameters:</strong> Can be used to change measure or dimension to drill into further details. <strong>Choose to compare</strong> parameter will change the %change to compare to either Last Year, 2019 or Benchmark. <strong>Currency</strong> parameter will change the revenue reporting value to either Constant USD or Local Currency.') +
       featureRow('filter', '<strong>Filters:</strong> <strong>Period filter</strong> can be used to filter out monthly finance data for either YTD or full year, while the rest of dashboard has YTD actual by default. When you choose full year data, the next <strong>Date</strong> filter will change to see all months.<br><br><strong>Date filter</strong> is available when Period Filter set to Full year, you will have a list of months to choose. While YTD, will present the YTD month that is one month only that should be kept as is. Make sure to clear this filter before switching to YTD.') +
-      featureRow('currency', '<strong>Currency :</strong> The dashboard contains an option to switch the currency between <strong>Local</strong> or <strong>Constant USD.</strong> Local Currency display the data for your property according to the selling currency.<br>Constant US Dollars follows the Marriott FX Rates and Methodology using current year monthly exchange rates.') +
+      featureRow('currency', '<strong>Currency :</strong> The dashboard contains an option to switch the currency between <strong>Local</strong> or <strong>Constant USD.</strong> Local Currency displays data for your property according to the selling currency.<br>Constant US Dollars uses agreed monthly FX rates for the current year.') +
       featureRow('ppt', 'To export a workbook to PowerPoint:<br>Select File &gt; Export as PowerPoint. Include: Specific sheets from this <strong>Workbook</strong> then select the <strong>Dashboards</strong> that you want to include in the presentation. The exported PowerPoint file reflects the file name of your workbook.') +
       '</div></div>' +
       '<div class="lonrp-info-col">' +
       '<h3 class="lonrp-info-section-title">Benchmarking and compset</h3>' +
       '<div class="lonrp-bench-stack">' +
       benchBox('chart',
-        '<strong>Marriott International Benchmarking (Comp Hotels Count ' + h.miCompCount + ')</strong><br>' +
-        'A Marriott International (MI) Market has been added to some of the views. That will enable you to compare your hotel performance to the rest of the market in one place. The MI Market metrics refer to the performance of all Marriott (<strong><u>Accounting Comp only</u></strong>). Hotels that exist in same market, including the subject hotel. Market data is shown when a Market contains a minimum 5 MI hotels including the subject hotel. If that threshold is not met, the value will be set to null.',
-        'MI comp list') +
+        '<strong>Market benchmarking (Comp hotels count ' + h.miCompCount + ')</strong><br>' +
+        'A market benchmark has been added to some views so you can compare your hotel performance to peer properties in the same commercial submarket. Market metrics include accounting-comparable hotels in the same market, including the subject hotel. Market data is shown when the market contains a minimum of five comparable hotels including the subject property. If that threshold is not met, the value will be set to null.',
+        'Market comp list') +
       benchBox('hotel',
         '<strong>STR Competitive Set</strong><br>The competitive Set is used in Market Share performance. A competitive set is a group of hotels that compete with your property for business and is selected with the purpose of benchmarking your performance against the competition. In this report only the Primary Compset data is available.',
         'STR comp list') +
@@ -225,7 +225,7 @@
         '<strong>Premium Room Pool Classification</strong><br>Room Pool Descriptions are used to assign classifications to each room pool based on Keyword Logic – assigning “Club/Concierge”, “Suite”, or “Premium”. Assigned Classifications are compared to HPP: Room pool considered “Standard” based on keyword logic despite listing as “Premium” in HPP.',
         'Premium pools') +
       '</div></div></div>' +
-      '<p class="lonrp-info-footer-copy">©2025 Marriott International, Inc. Proprietary And confidential.</p>' +
+      '<p class="lonrp-info-footer-copy">©2026 AH Hospitality Advisors · Confidential concept mockup</p>' +
       '</div>';
   }
 

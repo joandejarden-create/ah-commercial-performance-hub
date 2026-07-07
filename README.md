@@ -4,20 +4,20 @@ Standalone mockup for **AH Hospitality Advisors** — commercial performance das
 
 **Not part of Dealality.** Private AO engagement deliverable for Dean Auburn & Osama.
 
-## Live demo
+## Live demo (GitHub Pages)
 
-Deploy to Railway (see below), then share:
+**https://joandejarden-create.github.io/ah-commercial-performance-hub/**
 
-`https://<your-service>.up.railway.app/`
+Hosted from the `docs/` folder on `main`. Illustrative data only — for layout, workflow, and client feedback.
 
-Illustrative data only — for layout, workflow, and client feedback.
+After editing `static/`, run `node sync-docs.mjs`, commit, and push — Pages updates in ~1 minute.
 
-## Railway deploy
+## Optional: Railway deploy
 
-1. [railway.app](https://railway.app) → **New Project** → **GitHub Repository** → select **`joandejarden-create/ah-commercial-performance-hub`**
-2. No root directory override needed (repo root is the service).
-3. **Networking** → **Generate Domain**
-4. Push to `main` → auto-redeploys.
+Use only if you want a custom domain or separate hosting from GitHub.
+
+1. [railway.app](https://railway.app) → **New Project** → **GitHub Repository** → **`joandejarden-create/ah-commercial-performance-hub`**
+2. **Networking** → **Generate Domain**
 
 No env vars. No database.
 
